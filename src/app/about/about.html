@@ -1,0 +1,29 @@
+<section class="about">
+  <div class="head" reveal>
+    <span>Who We Are</span>
+    <h2>About Us</h2>
+    <div class="line"></div>
+  </div>
+
+    <div class="strip" reveal>
+    @for (c of cards; track c.title; let i = $index) {
+      <article
+        class="panel"
+        [class.active]="active() === i"
+               (click)="set(i)"
+      >
+        <img class="bg" [src]="c.img" [alt]="c.title" loading="lazy" />
+        <div class="shade"></div>
+
+        <span class="num">0{{ i + 1 }}</span>
+        <h4 class="side">{{ c.title }}</h4>
+
+        <div class="info">
+          <span class="chip">{{ c.tag }}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

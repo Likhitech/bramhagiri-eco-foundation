@@ -1,0 +1,18 @@
+<section class="team">
+  <div class="head" reveal>
+    <span>The People</span>
+    <h2>Meet Our Team</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid">
+    @for (m of members; track m.name; let i = $index) {
+      <article class="card" reveal [style.transition-delay]="i * 0.2 + 's'">
+        <div class="photo"><img [src]="m.img" [alt]="m.name" loading="lazy" /></div>
+        <h3>{{ m.name }}</h3>
+        <small>{{ m.role }}</small>
+        <p>{{ m.bio }}</p>
+      </article>
+    }
+  </div>
+</section>

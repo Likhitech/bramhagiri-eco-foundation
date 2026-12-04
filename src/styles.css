@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --green: #2e7d32;
+  --brown: #8b3a2b;
+  --orange: #d97706;
+  --dark: #1b1b1b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Raleway', sans-serif; color: var(--dark); }
+section { padding: 100px 8%; min-height: 100vh; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.visible { opacity: 1; transform: none; }

@@ -1,0 +1,54 @@
+<section class="help">
+  <div class="head" reveal>
+    <span>What We Do</span>
+    <h2>How We Can Help</h2>
+    <div class="line"></div>
+  </div>
+
+   <div class="layout">
+
+    <div class="tabs">
+      @for (it of items; track it.title; let i = $index) {
+        <button
+          type="button"
+          class="tab"
+          [class.on]="active() === i"
+                   (click)="set(i)"
+        >
+          <span class="ico"><i [class]="'fa-solid ' + it.icon"></i></span>
+          <span>
+            <small>0{{ i + 1 }}</small>
+            {{ it.short }}
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="view">
+      @for (it of current(); track it.title) {
+        <span class="big">0{{ active() + 1 }}</span>
+
+        <div class="content">
+          <span class="chip">Our Focus</span>
+          <h3>{{ it.title }}</h3>
+          <p>{{ it.text }}</p>
+        </div>
+
+        <div class="pic">
+          <img [src]="it.img" [alt]="it.title" />
+        </div>
+      }
+    </div>
+
+  </div>
+
+  <div class="cta" reveal>
+    <div>
+      <h3>Help us make a difference</h3>
+      <p>
+        BEF is a Section 12A and 80G registered non-profit Section-8 foundation. We welcome CSR support for the above interventions. We accord the highest importance to transparency and accountability, and are in process of ISO 9001 and 14001 certification for quality management and environmental impact management. Reach out to us at info&#64;bramhagiri.org for more information.
+      </p>
+    </div>
+    <button type="button" (click)="go('contact')">Partner With Us</button>
+  </div>
+</section>

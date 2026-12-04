@@ -1,0 +1,15 @@
+footer {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+  padding: 40px 8%; background: #11291a; color: #cfe0d0;
+}
+small { color: #8fa593; }
+.right { text-align: right; }
+.social { display: flex; gap: 12px; margin-top: 10px; justify-content: flex-end; }
+.social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .1); color: #fff; transition: .3s;
+}
+.social a:hover { background: var(--orange); transform: translateY(-5px); }
+@media (max-width: 600px) { .right { text-align: left; } .social { justify-content: flex-start; } }

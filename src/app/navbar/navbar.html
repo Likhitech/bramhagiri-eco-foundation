@@ -1,0 +1,13 @@
+<header class="nav" [class.scrolled]="scrolled">
+<img src="images/logo/logo.png" alt="Bramhagiri Eco Foundation" class="logo" (click)="go('home')" />
+
+  <button class="burger" [class.open]="menuOpen" (click)="menuOpen = !menuOpen" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav [class.show]="menuOpen">
+    @for (l of links; track l.id) {
+      <a (click)="go(l.id)" [class.active]="active === l.id">{{ l.label }}</a>
+    }
+  </nav>
+</header>

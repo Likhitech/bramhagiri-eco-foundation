@@ -1,0 +1,93 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  transition: height .4s ease, background .4s ease, box-shadow .4s ease;
+}
+
+.nav.scrolled {
+  height: 80px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  height: 100px;
+  width: 240px;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.15);
+  transform-origin: center;
+  cursor: pointer;
+  transition: height .4s, width .4s;
+}
+.scrolled .logo {
+  height: 64px;
+  width: 160px;
+}
+
+nav { display: flex; gap: 40px; }
+
+nav a {
+  position: relative;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  color: #444;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 2px;
+  background: var(--orange);
+  transition: width 0.3s ease;
+}
+
+nav a:hover,
+nav a.active { color: var(--orange); }
+nav a:hover::after,
+nav a.active::after { width: 100%; }
+
+.burger { display: none; background: none; border: none; cursor: pointer; }
+.burger span {
+  display: block;
+  width: 26px; height: 3px;
+  margin: 5px 0;
+  background: #333;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .nav { height: 90px; }
+  .nav.scrolled { height: 70px; }
+  .logo { height: 70px; width: 170px; transform: scale(1.1); }
+  .scrolled .logo { height: 50px; width: 130px; }
+
+  .burger { display: block; }
+  nav {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.95);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  nav.show { max-height: 400px; }
+  nav a { padding: 16px 8%; }
+}

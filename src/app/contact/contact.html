@@ -1,0 +1,62 @@
+<section class="contact">
+  <div class="head" reveal>
+    <span>Get In Touch</span>
+    <h2>Contact Us</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="wrap" reveal>
+    <aside>
+      <h3>Let's protect the Western Ghats together</h3>
+      <p>Questions, partnerships or CSR support? Write to us and we'll get back to you.</p>
+      <a href="mailto:info&#64;bramhagiri.org"><i class="fa-solid fa-envelope"></i> info&#64;bramhagiri.org</a>
+      <a><i class="fa-solid fa-location-dot"></i> Coorg, Karnataka, India</a>
+    </aside>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h3>Send Us A Message</h3>
+
+      <div class="row">
+        <div class="field">
+          <input formControlName="first" placeholder=" " />
+          <label>First Name</label>
+          @if (invalid('first')) { <em>Required</em> }
+        </div>
+        <div class="field">
+          <input formControlName="last" placeholder=" " />
+          <label>Last Name</label>
+          @if (invalid('last')) { <em>Required</em> }
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <input formControlName="email" type="email" placeholder=" " />
+          <label>Email</label>
+          @if (invalid('email')) { <em>Enter a valid email</em> }
+        </div>
+        <div class="field">
+          <input formControlName="email2" type="email" placeholder=" " />
+          <label>Retype Email</label>
+          @if (form.hasError('mismatch') && form.get('email2')?.touched) { <em>Emails don't match</em> }
+        </div>
+      </div>
+
+      <div class="field">
+        <input formControlName="subject" placeholder=" " />
+        <label>Subject</label>
+        @if (invalid('subject')) { <em>Required</em> }
+      </div>
+
+      <div class="field">
+        <textarea formControlName="message" rows="5" placeholder=" "></textarea>
+        <label>Message</label>
+        @if (invalid('message')) { <em>Minimum 10 characters</em> }
+      </div>
+
+      <button type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+
+      @if (sent) { <p class="ok">Thank you! Your message has been sent.</p> }
+    </form>
+  </div>
+</section>
